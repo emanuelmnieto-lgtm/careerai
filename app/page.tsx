@@ -1,13 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import html2canvas from "html2canvas";
+import jsPDF from "jspdf";
 
 import MainLayout from "./components/layout/MainLayout";
 import Dashboard from "./components/Dashboard";
 import PersonalForm from "./components/PersonalForm";
 import PreviewCV from "./components/PreviewCV";
+import DownloadPDFButton from "./components/DownloadPDFButton";
 
 export default function Home() {
+  const cvRef = useRef<HTMLDivElement>(null);
 
   const [foto, setFoto] = useState("");
 
@@ -25,6 +29,34 @@ export default function Home() {
     alert("Muy pronto la IA generará tu CV profesional.");
   }
 
+  async function descargarPDF() {
+    if (!cvRef.current) return;
+
+    const canvas = await html2canvas(cvRef.current, {
+      scale: 2,
+    });
+
+    const imgData = canvas.toDataURL("image/png");
+
+    const pdf = new jsPDF("p", "mm", "a4");
+
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+
+    const pdfHeight =
+      (canvas.height * pdfWidth) / canvas.width;
+
+    pdf.addImage(
+      imgData,
+      "PNG",
+      0,
+      0,
+      pdfWidth,
+      pdfHeight
+    );
+
+    pdf.save("Mi-CV.pdf");
+  }
+
   let porcentaje = 0;
 
   if (foto) porcentaje += 10;
@@ -40,7 +72,6 @@ export default function Home() {
 
   return (
     <MainLayout>
-
       <Dashboard porcentaje={porcentaje} />
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
@@ -48,13 +79,10 @@ export default function Home() {
         <div className="bg-white rounded-2xl shadow-xl p-8">
 
           <h2 className="text-3xl font-bold text-blue-600 mb-8">
-
             Información Personal
-
           </h2>
 
           <PersonalForm
-
             foto={foto}
             setFoto={setFoto}
 
@@ -86,15 +114,21 @@ export default function Home() {
             setHabilidades={setHabilidades}
 
             generarCV={generarCV}
-
           />
+
+          <div className="mt-6">
+            <DownloadPDFButton
+              onDownload={descargarPDF}
+            />
+          </div>
 
         </div>
 
-        <div className="xl:sticky xl:top-6 h-fit">
-
+        <div
+          ref={cvRef}
+          className="xl:sticky xl:top-6 h-fit"
+        >
           <PreviewCV
-
             foto={foto}
 
             nombre={nombre}
@@ -114,13 +148,10 @@ export default function Home() {
             educacion={educacion}
 
             habilidades={habilidades}
-
           />
-
         </div>
 
       </div>
-
     </MainLayout>
   );
 }
