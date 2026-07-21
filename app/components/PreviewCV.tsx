@@ -24,99 +24,104 @@ export default function PreviewCV({
   habilidades,
 }: PreviewCVProps) {
   return (
-    <>
-      <hr className="my-10" />
+    <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border">
 
-      <h2 className="text-3xl font-bold text-blue-600 mb-6">
-        Vista previa del CV
-      </h2>
+      {/* Encabezado */}
 
-      <div className="bg-gray-50 border rounded-xl p-8 text-black">
+      <div className="bg-blue-700 text-white p-8">
 
-        <div className="flex flex-col items-center mb-8">
+        <div className="flex flex-col md:flex-row items-center gap-6">
 
           {foto ? (
             <img
               src={foto}
-              alt="Foto de perfil"
-              className="w-40 h-40 rounded-full object-cover border-4 border-blue-600"
+              alt="Foto"
+              className="w-36 h-36 rounded-full object-cover border-4 border-white"
             />
           ) : (
-            <div className="w-40 h-40 rounded-full border-4 border-gray-400 flex items-center justify-center text-gray-500">
-              Sin foto
+            <div className="w-36 h-36 rounded-full bg-white text-blue-700 flex items-center justify-center font-bold">
+              FOTO
             </div>
           )}
 
-          <h3 className="text-3xl font-bold mt-6">
-            {nombre || "Tu nombre"}
-          </h3>
+          <div>
 
-          <p className="text-gray-600 text-lg">
-            {profesion || "Tu profesión"}
-          </p>
+            <h1 className="text-4xl font-bold">
+              {nombre || "Tu Nombre"}
+            </h1>
 
-        </div>
+            <p className="text-xl mt-2 opacity-90">
+              {profesion || "Profesión"}
+            </p>
 
-        <hr className="mb-6"/>
-
-        <div className="space-y-2">
-
-          <p>
-            <strong>Correo:</strong> {correo || "-"}
-          </p>
-
-          <p>
-            <strong>Teléfono:</strong> {telefono || "-"}
-          </p>
-
-          <p>
-            <strong>Ciudad:</strong> {ciudad || "-"}
-          </p>
-
-          <p>
-            <strong>LinkedIn:</strong> {linkedin || "-"}
-          </p>
-
-        </div>
-
-        <div className="mt-8">
-
-          <h4 className="text-xl font-bold mb-2">
-            Experiencia
-          </h4>
-
-          <p>
-            {experiencia || "No agregada"}
-          </p>
-
-        </div>
-
-        <div className="mt-8">
-
-          <h4 className="text-xl font-bold mb-2">
-            Educación
-          </h4>
-
-          <p>
-            {educacion || "No agregada"}
-          </p>
-
-        </div>
-
-        <div className="mt-8">
-
-          <h4 className="text-xl font-bold mb-2">
-            Habilidades
-          </h4>
-
-          <p>
-            {habilidades || "No agregadas"}
-          </p>
+          </div>
 
         </div>
 
       </div>
 
-    </>
+      {/* Contenido */}
+
+      <div className="p-8 text-black space-y-8">
+
+        <section>
+
+          <h2 className="text-xl font-bold border-b-2 border-blue-600 pb-2 mb-4">
+            Información de contacto
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+            <p><strong>Correo:</strong> {correo || "-"}</p>
+
+            <p><strong>Teléfono:</strong> {telefono || "-"}</p>
+
+            <p><strong>Ciudad:</strong> {ciudad || "-"}</p>
+
+            <p><strong>LinkedIn:</strong> {linkedin || "-"}</p>
+
+          </div>
+
+        </section>
+
+        <section>
+
+          <h2 className="text-xl font-bold border-b-2 border-blue-600 pb-2 mb-4">
+            Experiencia Profesional
+          </h2>
+
+          <p className="leading-7 whitespace-pre-wrap">
+            {experiencia || "Describe aquí tu experiencia laboral."}
+          </p>
+
+        </section>
+
+        <section>
+
+          <h2 className="text-xl font-bold border-b-2 border-blue-600 pb-2 mb-4">
+            Educación
+          </h2>
+
+          <p className="leading-7 whitespace-pre-wrap">
+            {educacion || "Describe aquí tu formación académica."}
+          </p>
+
+        </section>
+
+        <section>
+
+          <h2 className="text-xl font-bold border-b-2 border-blue-600 pb-2 mb-4">
+            Habilidades
+          </h2>
+
+          <p className="leading-7 whitespace-pre-wrap">
+            {habilidades || "Agrega tus habilidades principales."}
+          </p>
+
+        </section>
+
+      </div>
+
+    </div>
   );
 }

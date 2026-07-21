@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import Header from "./components/Header";
+import MainLayout from "./components/layout/MainLayout";
 import Dashboard from "./components/Dashboard";
 import PersonalForm from "./components/PersonalForm";
 import PreviewCV from "./components/PreviewCV";
@@ -39,97 +39,88 @@ export default function Home() {
   if (habilidades) porcentaje += 15;
 
   return (
+    <MainLayout>
 
-    <main className="min-h-screen bg-gray-100">
+      <Dashboard porcentaje={porcentaje} />
 
-      <div className="max-w-7xl mx-auto p-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
 
-        <Header />
+        <div className="bg-white rounded-2xl shadow-xl p-8">
 
-        <Dashboard porcentaje={porcentaje} />
+          <h2 className="text-3xl font-bold text-blue-600 mb-8">
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            Información Personal
 
-          <div className="bg-white rounded-2xl shadow-xl p-8">
+          </h2>
 
-            <h2 className="text-3xl font-bold text-blue-600 mb-8">
+          <PersonalForm
 
-              Información Personal
+            foto={foto}
+            setFoto={setFoto}
 
-            </h2>
+            nombre={nombre}
+            setNombre={setNombre}
 
-            <PersonalForm
+            profesion={profesion}
+            setProfesion={setProfesion}
 
-              foto={foto}
-              setFoto={setFoto}
+            correo={correo}
+            setCorreo={setCorreo}
 
-              nombre={nombre}
-              setNombre={setNombre}
+            telefono={telefono}
+            setTelefono={setTelefono}
 
-              profesion={profesion}
-              setProfesion={setProfesion}
+            ciudad={ciudad}
+            setCiudad={setCiudad}
 
-              correo={correo}
-              setCorreo={setCorreo}
+            linkedin={linkedin}
+            setLinkedin={setLinkedin}
 
-              telefono={telefono}
-              setTelefono={setTelefono}
+            experiencia={experiencia}
+            setExperiencia={setExperiencia}
 
-              ciudad={ciudad}
-              setCiudad={setCiudad}
+            educacion={educacion}
+            setEducacion={setEducacion}
 
-              linkedin={linkedin}
-              setLinkedin={setLinkedin}
+            habilidades={habilidades}
+            setHabilidades={setHabilidades}
 
-              experiencia={experiencia}
-              setExperiencia={setExperiencia}
+            generarCV={generarCV}
 
-              educacion={educacion}
-              setEducacion={setEducacion}
+          />
 
-              habilidades={habilidades}
-              setHabilidades={setHabilidades}
+        </div>
 
-              generarCV={generarCV}
+        <div className="xl:sticky xl:top-6 h-fit">
 
-            />
+          <PreviewCV
 
-          </div>
+            foto={foto}
 
-          <div className="sticky top-6 h-fit">
+            nombre={nombre}
 
-            <PreviewCV
+            profesion={profesion}
 
-              foto={foto}
+            correo={correo}
 
-              nombre={nombre}
+            telefono={telefono}
 
-              profesion={profesion}
+            ciudad={ciudad}
 
-              correo={correo}
+            linkedin={linkedin}
 
-              telefono={telefono}
+            experiencia={experiencia}
 
-              ciudad={ciudad}
+            educacion={educacion}
 
-              linkedin={linkedin}
+            habilidades={habilidades}
 
-              experiencia={experiencia}
-
-              educacion={educacion}
-
-              habilidades={habilidades}
-
-            />
-
-          </div>
+          />
 
         </div>
 
       </div>
 
-    </main>
-
+    </MainLayout>
   );
-
 }
