@@ -9,11 +9,13 @@ import Dashboard from "./components/Dashboard";
 import PersonalForm from "./components/PersonalForm";
 import PreviewCV from "./components/PreviewCV";
 import DownloadPDFButton from "./components/DownloadPDFButton";
+import TemplateSelector from "./components/TemplateSelector";
 
 export default function Home() {
   const cvRef = useRef<HTMLDivElement>(null);
 
   const [foto, setFoto] = useState("");
+  const [plantilla, setPlantilla] = useState("clasica");
 
   const [nombre, setNombre] = useState("");
   const [profesion, setProfesion] = useState("");
@@ -21,6 +23,12 @@ export default function Home() {
   const [telefono, setTelefono] = useState("");
   const [ciudad, setCiudad] = useState("");
   const [linkedin, setLinkedin] = useState("");
+
+  const [perfil, setPerfil] = useState("");
+  const [idiomas, setIdiomas] = useState("");
+  const [certificaciones, setCertificaciones] = useState("");
+  const [proyectos, setProyectos] = useState("");
+
   const [experiencia, setExperiencia] = useState("");
   const [educacion, setEducacion] = useState("");
   const [habilidades, setHabilidades] = useState("");
@@ -59,20 +67,31 @@ export default function Home() {
 
   let porcentaje = 0;
 
-  if (foto) porcentaje += 10;
-  if (nombre) porcentaje += 10;
-  if (profesion) porcentaje += 10;
-  if (correo) porcentaje += 10;
-  if (telefono) porcentaje += 10;
-  if (ciudad) porcentaje += 10;
-  if (linkedin) porcentaje += 10;
-  if (experiencia) porcentaje += 15;
-  if (educacion) porcentaje += 10;
-  if (habilidades) porcentaje += 15;
+  if (foto) porcentaje += 8;
+  if (nombre) porcentaje += 8;
+  if (profesion) porcentaje += 8;
+  if (correo) porcentaje += 8;
+  if (telefono) porcentaje += 8;
+  if (ciudad) porcentaje += 8;
+  if (linkedin) porcentaje += 8;
+  if (perfil) porcentaje += 8;
+  if (idiomas) porcentaje += 8;
+  if (experiencia) porcentaje += 8;
+  if (educacion) porcentaje += 8;
+  if (habilidades) porcentaje += 8;
+  if (certificaciones) porcentaje += 8;
+  if (proyectos) porcentaje += 8;
+
+  if (porcentaje > 100) porcentaje = 100;
 
   return (
     <MainLayout>
+
       <Dashboard porcentaje={porcentaje} />
+      <TemplateSelector
+  plantilla={plantilla}
+  setPlantilla={setPlantilla}
+/>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
 
@@ -104,6 +123,18 @@ export default function Home() {
             linkedin={linkedin}
             setLinkedin={setLinkedin}
 
+            perfil={perfil}
+            setPerfil={setPerfil}
+
+            idiomas={idiomas}
+            setIdiomas={setIdiomas}
+
+            certificaciones={certificaciones}
+            setCertificaciones={setCertificaciones}
+
+            proyectos={proyectos}
+            setProyectos={setProyectos}
+
             experiencia={experiencia}
             setExperiencia={setExperiencia}
 
@@ -128,7 +159,10 @@ export default function Home() {
           ref={cvRef}
           className="xl:sticky xl:top-6 h-fit"
         >
+
           <PreviewCV
+            plantilla={plantilla}
+
             foto={foto}
 
             nombre={nombre}
@@ -143,15 +177,25 @@ export default function Home() {
 
             linkedin={linkedin}
 
+            perfil={perfil}
+
+            idiomas={idiomas}
+
+            certificaciones={certificaciones}
+
+            proyectos={proyectos}
+
             experiencia={experiencia}
 
             educacion={educacion}
 
             habilidades={habilidades}
           />
+
         </div>
 
       </div>
+
     </MainLayout>
   );
 }

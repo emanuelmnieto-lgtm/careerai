@@ -1,4 +1,8 @@
 import PhotoUploader from "./PhotoUploader";
+import ProfileSection from "./ProfileSection";
+import LanguagesSection from "./LanguagesSection";
+import CertificationsSection from "./CertificationsSection";
+import ProjectsSection from "./ProjectsSection";
 
 type PersonalFormProps = {
   foto: string;
@@ -21,6 +25,18 @@ type PersonalFormProps = {
 
   linkedin: string;
   setLinkedin: (value: string) => void;
+
+  perfil: string;
+  setPerfil: (value: string) => void;
+
+  idiomas: string;
+  setIdiomas: (value: string) => void;
+
+  certificaciones: string;
+  setCertificaciones: (value: string) => void;
+
+  proyectos: string;
+  setProyectos: (value: string) => void;
 
   experiencia: string;
   setExperiencia: (value: string) => void;
@@ -56,6 +72,18 @@ export default function PersonalForm({
   linkedin,
   setLinkedin,
 
+  perfil,
+  setPerfil,
+
+  idiomas,
+  setIdiomas,
+
+  certificaciones,
+  setCertificaciones,
+
+  proyectos,
+  setProyectos,
+
   experiencia,
   setExperiencia,
 
@@ -68,7 +96,7 @@ export default function PersonalForm({
   generarCV,
 }: PersonalFormProps) {
   return (
-    <form className="space-y-5">
+    <form className="space-y-6">
 
       <PhotoUploader
         foto={foto}
@@ -100,6 +128,11 @@ export default function PersonalForm({
           className="w-full p-3 border rounded-lg text-black"
         />
       </div>
+
+      <ProfileSection
+        perfil={perfil}
+        setPerfil={setPerfil}
+      />
 
       <div>
         <label className="block font-semibold mb-2 text-black">
@@ -153,6 +186,11 @@ export default function PersonalForm({
         />
       </div>
 
+      <LanguagesSection
+        idiomas={idiomas}
+        setIdiomas={setIdiomas}
+      />
+
       <div>
         <label className="block font-semibold mb-2 text-black">
           Experiencia
@@ -177,6 +215,16 @@ export default function PersonalForm({
         />
       </div>
 
+      <CertificationsSection
+        certificaciones={certificaciones}
+        setCertificaciones={setCertificaciones}
+      />
+
+      <ProjectsSection
+        proyectos={proyectos}
+        setProyectos={setProyectos}
+      />
+
       <div>
         <label className="block font-semibold mb-2 text-black">
           Habilidades
@@ -192,7 +240,7 @@ export default function PersonalForm({
       <button
         type="button"
         onClick={generarCV}
-        className="w-full bg-blue-600 text-white p-4 rounded-lg font-bold hover:bg-blue-700"
+        className="w-full bg-blue-600 text-white p-4 rounded-lg font-bold hover:bg-blue-700 transition"
       >
         Generar CV con IA
       </button>
