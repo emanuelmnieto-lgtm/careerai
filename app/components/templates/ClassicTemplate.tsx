@@ -1,3 +1,10 @@
+import {
+  Mail,
+  Phone,
+  MapPin,
+  LinkIcon,
+} from "lucide-react";
+
 type ClassicTemplateProps = {
   foto: string;
   nombre: string;
@@ -79,10 +86,30 @@ export default function ClassicTemplate({
             Contacto
           </h2>
 
-          <p><strong>Correo:</strong> {correo}</p>
-          <p><strong>Teléfono:</strong> {telefono}</p>
-          <p><strong>Ciudad:</strong> {ciudad}</p>
-          <p><strong>LinkedIn:</strong> {linkedin}</p>
+          <div className="space-y-3">
+
+            <div className="flex items-center gap-3">
+              <Mail size={18} className="text-blue-600" />
+              <span>{correo || "-"}</span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <Phone size={18} className="text-blue-600" />
+              <span>{telefono || "-"}</span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <MapPin size={18} className="text-blue-600" />
+              <span>{ciudad || "-"}</span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <LinkIcon size={18} className="text-blue-600" />
+              <span>{linkedin || "-"}</span>
+            </div>
+
+          </div>
+
         </section>
 
         <section>
@@ -90,7 +117,9 @@ export default function ClassicTemplate({
             Experiencia
           </h2>
 
-          <p>{experiencia}</p>
+          <p className="whitespace-pre-wrap">
+            {experiencia || "-"}
+          </p>
         </section>
 
         <section>
@@ -98,7 +127,9 @@ export default function ClassicTemplate({
             Educación
           </h2>
 
-          <p>{educacion}</p>
+          <p className="whitespace-pre-wrap">
+            {educacion || "-"}
+          </p>
         </section>
 
         <section>
@@ -106,7 +137,9 @@ export default function ClassicTemplate({
             Habilidades
           </h2>
 
-          <p>{habilidades}</p>
+          <p className="whitespace-pre-wrap">
+            {habilidades || "-"}
+          </p>
         </section>
 
         <section>
@@ -114,7 +147,9 @@ export default function ClassicTemplate({
             Idiomas
           </h2>
 
-          <p>{idiomas}</p>
+          <p className="whitespace-pre-wrap">
+            {idiomas || "-"}
+          </p>
         </section>
 
         <section>
@@ -122,7 +157,9 @@ export default function ClassicTemplate({
             Certificaciones
           </h2>
 
-          <p>{certificaciones}</p>
+          <p className="whitespace-pre-wrap">
+            {certificaciones || "-"}
+          </p>
         </section>
 
         <section>
@@ -130,7 +167,9 @@ export default function ClassicTemplate({
             Proyectos
           </h2>
 
-          <p>{proyectos}</p>
+          <p className="whitespace-pre-wrap">
+            {proyectos || "-"}
+          </p>
         </section>
 
       </div>

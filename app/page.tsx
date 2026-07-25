@@ -10,13 +10,14 @@ import PersonalForm from "./components/PersonalForm";
 import PreviewCV from "./components/PreviewCV";
 import DownloadPDFButton from "./components/DownloadPDFButton";
 import TemplateSelector from "./components/TemplateSelector";
+import ColorSelector from "./components/ColorSelector";
 
 export default function Home() {
   const cvRef = useRef<HTMLDivElement>(null);
 
   const [foto, setFoto] = useState("");
   const [plantilla, setPlantilla] = useState("clasica");
-
+  const [color, setColor] = useState("blue");
   const [nombre, setNombre] = useState("");
   const [profesion, setProfesion] = useState("");
   const [correo, setCorreo] = useState("");
@@ -33,9 +34,43 @@ export default function Home() {
   const [educacion, setEducacion] = useState("");
   const [habilidades, setHabilidades] = useState("");
 
-  function generarCV() {
-    alert("Muy pronto la IA generará tu CV profesional.");
+ async function generarCV() {
+  try {
+    const respuesta = await fetch("/api/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        nombre,
+        profesion,
+        experiencia,
+        educacion,
+        habilidades,
+        perfil,
+      }),
+    });
+
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+      throw new Error(datos.message || "Error desconocido.");
+    }
+
+    if (datos.perfil) {
+      setPerfil(datos.perfil);
+    }
+
+    console.log("Respuesta IA:", datos);
+
+    alert("Perfil profesional generado correctamente.");
+
+  } catch (error) {
+    console.error("Error IA:", error);
+
+    alert("No fue posible generar el perfil con IA.");
   }
+}
 
   async function descargarPDF() {
     if (!cvRef.current) return;
@@ -91,6 +126,11 @@ export default function Home() {
       <TemplateSelector
   plantilla={plantilla}
   setPlantilla={setPlantilla}
+/>
+
+<ColorSelector
+  color={color}
+  setColor={setColor}
 />
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
